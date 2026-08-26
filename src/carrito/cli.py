@@ -22,8 +22,12 @@ def main():
         for linea in elegido.lineas:
             print(linea.producto.nombre, "x", linea.cantidad, precio_linea(linea))
         print("-")
-    for etiqueta, monto in resumen(elegido).items():
-        print(etiqueta, monto)
+    resultado = resumen(elegido)
+    ancho_etiqueta = max(len(etiqueta) for etiqueta in resultado)
+    ancho_monto = max(len(f"{monto:,}") for monto in resultado.values())
+    for etiqueta, monto in resultado.items():
+        monto_fmt = f"{monto:,}".replace(",", ".")
+        print(f"{etiqueta:<{ancho_etiqueta}}  {monto_fmt:>{ancho_monto}}")
 
 
 if __name__ == "__main__":
